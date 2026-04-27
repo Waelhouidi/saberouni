@@ -3,7 +3,7 @@ import { useShop } from '../context/ShopContext';
 import { ShoppingBag, Heart, Eye } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, onQuickView }) => {
   const { addToCart, toggleWishlist, wishlist } = useShop();
   const isWishlisted = wishlist.includes(product.id);
 
@@ -28,12 +28,12 @@ const ProductCard = ({ product }) => {
         >
           <Heart size={18} fill={isWishlisted ? "currentColor" : "none"} />
         </button>
-        <button className="product-action-btn">
+        <button className="product-action-btn" onClick={onQuickView}>
           <Eye size={18} />
         </button>
       </div>
 
-      <div className="product-image-wrap">
+      <div className="product-image-wrap" onClick={onQuickView} style={{ cursor: 'pointer' }}>
         <img src={product.image} alt={product.name} loading="lazy" />
       </div>
 

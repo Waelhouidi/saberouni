@@ -4,12 +4,14 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProductCard from './components/ProductCard';
 import CartSidebar from './components/CartSidebar';
+import QuickView from './components/QuickView';
 import { motion } from 'framer-motion';
 import { LayoutGrid, Footprints, Shirt, Hoodie, Search } from 'lucide-react';
 
 const App = () => {
-  const { products, searchQuery, setSearchQuery } = useShop();
+  const { products, searchQuery } = useShop();
   const [activeFilter, setActiveFilter] = useState('all');
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const filteredProducts = products.filter(p => {
     const matchesFilter = activeFilter === 'all' || p.category === activeFilter;
@@ -109,13 +111,19 @@ const App = () => {
 
           <div className="products-grid">
             {filteredProducts.map(product => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard 
+                key={product.id} 
+                product={product} 
+                onQuickView={() => setSelectedProduct(product)}
+              />
             ))}
           </div>
         </div>
       </section>
 
       <CartSidebar />
+      <QuickView product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+
       
       <footer className="footer" style={{ padding: '60px 0', textAlign: 'center', background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)' }}>
         <div className="container">
